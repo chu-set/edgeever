@@ -51,9 +51,6 @@ var THEME_TOKEN_NAMES = [
   "color.surface",
   "color.surfaceMuted",
   "color.sidebar",
-  "color.sidebarText",
-  "color.sidebarTextMuted",
-  "color.activityBar",
   "color.memoList",
   "color.editorBackground",
   "color.selection",
@@ -91,9 +88,6 @@ var COLOR_THEME_TOKENS = new Set([
   "color.surface",
   "color.surfaceMuted",
   "color.sidebar",
-  "color.sidebarText",
-  "color.sidebarTextMuted",
-  "color.activityBar",
   "color.memoList",
   "color.editorBackground",
   "color.selection",
@@ -201,14 +195,10 @@ var resolveThemeTokens = (theme, appearance) => {
 };
 var getThemeContrastWarnings = (tokens) => {
   const editorBgToken = tokens["color.editorBackground"] ? "color.editorBackground" : tokens["color.surface"] ? "color.surface" : "color.background";
-  const sidebarBgToken = tokens["color.sidebar"] ? "color.sidebar" : tokens["color.surfaceMuted"] ? "color.surfaceMuted" : "color.background";
   const checks = [
     { pair: "text-on-background", foregroundToken: "color.text", backgroundToken: "color.background", minimum: 4.5 },
     { pair: "text-on-surface", foregroundToken: "color.text", backgroundToken: "color.surface", minimum: 4.5 },
     { pair: "textMuted-on-surface", foregroundToken: "color.textMuted", backgroundToken: "color.surface", minimum: 4.5 },
-    { pair: "sidebarText-on-sidebar", foregroundToken: "color.sidebarText", backgroundToken: sidebarBgToken, minimum: 4.5 },
-    { pair: "sidebarTextMuted-on-sidebar", foregroundToken: "color.sidebarTextMuted", backgroundToken: sidebarBgToken, minimum: 4.5 },
-    { pair: "sidebarText-on-activityBar", foregroundToken: "color.sidebarText", backgroundToken: "color.activityBar", minimum: 4.5 },
     { pair: "accentForeground-on-accent", foregroundToken: "color.accentForeground", backgroundToken: "color.accent", minimum: 4.5 },
     { pair: "createMemoButtonForeground-on-createMemoButton", foregroundToken: "color.createMemoButtonForeground", backgroundToken: "color.createMemoButton", minimum: 4.5 },
     { pair: "codeBlockText-on-codeBlockBackground", foregroundToken: "color.codeBlockText", backgroundToken: "color.codeBlockBackground", minimum: 4.5 },
@@ -846,7 +836,6 @@ var PLUGIN_EDITOR_ACTION_ICONS = [
   "sparkles",
   "puzzle"
 ];
-var PLUGIN_LOG_LEVELS = ["debug", "info", "warn", "error"];
 var definePlugin = (plugin) => plugin;
 export {
   resolveThemeTokens,
@@ -864,7 +853,6 @@ export {
   PLUGIN_WINDOW_MATERIALS,
   PLUGIN_SIDEBAR_ICONS,
   PLUGIN_PERMISSIONS,
-  PLUGIN_LOG_LEVELS,
   PLUGIN_EDITOR_ACTION_ICONS,
   PLUGIN_API_VERSION,
   PLUGIN_API_ERROR_CODES,
